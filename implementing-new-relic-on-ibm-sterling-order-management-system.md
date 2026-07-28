@@ -6,7 +6,7 @@
 
 **Key Points:**
 *   **Sterling OMS Architecture:** The core Sterling OMS application runs on IBM WebSphere Liberty, a Java application server, while asynchronous tasks and integrations are handled by Java-based Agent and Integration Servers that use JMS queues     . This architecture makes the New Relic Java APM agent the primary tool for application-level visibility.
-*   **Agent-to-Telemetry Mapping:** The **New Relic Java Agent** provides APM transactions, errors, JVM metrics, and distributed tracing spans by instrumenting the application's bytecode in-process [1]. The **New Relic Infrastructure Agent** is a separate process that collects host metrics (CPU, memory, disk) and acts as a log forwarder, shipping logs to the New Relic platform  .
+*   **Agent-to-Telemetry Mapping:** The **New Relic Java Agent** provides APM transactions, errors, JVM metrics, and distributed tracing spans by instrumenting the application's bytecode in-process . The **New Relic Infrastructure Agent** is a separate process that collects host metrics (CPU, memory, disk) and acts as a log forwarder, shipping logs to the New Relic platform  .
 *   **Log and Trace Correlation:** Full observability is achieved via the **"Logs in Context"** feature, which is not a separate agent but an enrichment process that links log data to the corresponding APM transaction and distributed trace data  . This requires both distributed tracing to be enabled in the Java agent and a log forwarding solution (either via the APM agent or the Infrastructure agent) to be active .
 *   **Database Visibility:** The New Relic Java agent automatically captures JDBC metrics and SQL queries within transaction traces . By default, SQL queries are obfuscated, stripping numeric and string literals for security . While the agent can capture query execution plans, this feature is only supported for MySQL and PostgreSQL, not for databases like Oracle or DB2 commonly used with Sterling OMS  .
 
@@ -63,7 +63,7 @@ This preparatory phase ensures all necessary accounts, configurations, and netwo
 
 1.  **Gather New Relic Account Information:**
     *   Obtain your New Relic account ID.
-    *   Generate and securely store a New Relic Ingest License Key. This key is mandatory for all agent configurations [1].
+    *   Generate and securely store a New Relic Ingest License Key. This key is mandatory for all agent configurations .
 2.  **Define Application Naming Strategy:**
     *   Establish a consistent naming convention for the `app_name` attribute in your `newrelic.yml` file.
     *   **Recommendation:** Use distinct names for each Sterling OMS runtime layer to isolate their performance data in the New Relic UI. For example:
@@ -91,7 +91,7 @@ This phase focuses on instrumenting the Sterling OMS Java Virtual Machines (JVMs
 2.  **Configure `newrelic.yml`:**
     *   In the agent directory, create a `newrelic.yml` file.
     *   Populate it with the mandatory `license_key` and the appropriate `app_name` based on your naming strategy.
-    *   Enable distributed tracing, which is the default for recent agent versions but should be explicitly confirmed [2].
+    *   Enable distributed tracing, which is the default for recent agent versions but should be explicitly confirmed .
     ```yaml
     # newrelic.yml - Example for a Sterling Liberty Server
     license_key: 'YOUR_INGEST_LICENSE_KEY'
